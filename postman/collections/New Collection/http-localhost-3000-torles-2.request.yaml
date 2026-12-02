@@ -1,0 +1,5 @@
+$kind: http-request
+name: http://localhost:3000/torles/2
+url: http://localhost:3000/torles/2
+method: DELETE
+order: 1796210503031

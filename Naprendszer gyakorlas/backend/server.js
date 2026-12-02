@@ -27,15 +27,18 @@ app.get('/bolygok', async(req, res) =>{
 })
  
 app.delete('/torles/:id', async(req, res)=>{
-    const [rows] = await dbpool.query(
-        'DELETE FROM bolygok WHERE id = ?'
-    )
+  const { id } = req.params;
+   // const [rows] = await dbpool.query(
+      // 'DELETE FROM bolygok WHERE bolygo_id =?',
+//)
+const sql = "delete from bolygok where bolygo_id = ?";
+
     try {
     res.status(200).send("sikeres törlés")
     } catch (error) {
         res.status(404).send("nincs ilyen bolygó az adatbázisban")
     }
-})
+});
 app.post('/ujbolygo', async(req, res) =>
     {
        keresettszoveg = req.params.q;
@@ -44,4 +47,4 @@ app.post('/ujbolygo', async(req, res) =>
     })
 app.listen(port, () =>{
     console.log(`http://localhost:${port}`)
-})
+});
