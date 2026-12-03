@@ -34,17 +34,34 @@ app.delete('/torles/:id', async(req, res)=>{
 const sql = "delete from bolygok where bolygo_id = ?";
 
     try {
-    res.status(200).send("sikeres törlés")
+    res.status(200).json("sikeres törlés")
     } catch (error) {
         res.status(404).send("nincs ilyen bolygó az adatbázisban")
     }
 });
-app.post('/ujbolygo', async(req, res) =>
-    {
-       keresettszoveg = req.params.q;
-        const [rows] = await dbpool.query(`insert into `)
-
-    })
+app.post('/api/ujbolygo', (req, res) => {
+    const b = req.body;
+   
+    if (!b.neve) {
+      return res.status(400).json({ error: 'A név megadása kötelező!' });
+    }
+   
+   
+    const sql = `INSERT INTO bolygok
+      (bolygo_id, neve, tipus_id, tomeg, egyenlitori_sugar, holdak_szama, nap_tavolsag, fold_tavolsag, leiras)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+    const adatok = [
+      b.bolygo_id || null, b.neve, b.tipus_id, b.tomeg, b.egyenlitori_sugar,
+      b.holdak_szama, b.nap_tavolsag, b.fold_tavolsag, b.leiras
+    ];
+   
+    db.query(sql, adatok, (err, result) => {
+      if (err) {
+        return res.status(500).json({ error: 'Adatbázis hiba történt.' });
+      }
+      res.status(201).json({ message: 'Sikeres beszúrás!', result: result });
+    });
+  });
 app.listen(port, () =>{
     console.log(`http://localhost:${port}`)
 });
