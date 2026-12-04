@@ -45,8 +45,6 @@ app.post('/api/ujbolygo', (req, res) => {
     if (!b.neve) {
       return res.status(400).json({ error: 'A név megadása kötelező!' });
     }
-   
-   
     const sql = `INSERT INTO bolygok
       (bolygo_id, neve, tipus_id, tomeg, egyenlitori_sugar, holdak_szama, nap_tavolsag, fold_tavolsag, leiras)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`;
@@ -54,14 +52,33 @@ app.post('/api/ujbolygo', (req, res) => {
       b.bolygo_id || null, b.neve, b.tipus_id, b.tomeg, b.egyenlitori_sugar,
       b.holdak_szama, b.nap_tavolsag, b.fold_tavolsag, b.leiras
     ];
-   
     db.query(sql, adatok, (err, result) => {
       if (err) {
         return res.status(500).json({ error: 'Adatbázis hiba történt.' });
       }
       res.status(201).json({ message: 'Sikeres beszúrás!', result: result });
     });
+
   });
+
+ app.get('/tipusok', async (req, res) => {
+    try {
+        const [rows] = await db.query(
+            'SELECT * FROM bolygo_tipusok'
+        );
+
+        res.status(200).json({
+    message: 'Sikeres lekérdezés',
+    data: rows
+});
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            message: 'Adatbázis hiba'
+        });
+    }
+});
+ 
 app.listen(port, () =>{
     console.log(`http://localhost:${port}`)
 });
